@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why Join</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <span class="brand-name">Why Join</span>
+        </div>
+        <span id="providerBadge" class="badge">Ready</span>
+      </header>
+
+      <p class="lede">
+        Personalized answers for job apps. Your key, your model, your voice.
+      </p>
+
+      <nav class="steps" aria-label="How to use">
+        <button type="button" class="step is-active" data-jump="key">
+          <span class="step-num">1</span> Key
+        </button>
+        <button type="button" class="step" data-jump="model">
+          <span class="step-num">2</span> Model
+        </button>
+        <button type="button" class="step" data-jump="jd">
+          <span class="step-num">3</span> JD
+        </button>
+        <button type="button" class="step" data-jump="prefs">
+          <span class="step-num">4</span> Prefs
+        </button>
+        <button type="button" class="step" data-jump="result">
+          <span class="step-num">5</span> Result
+        </button>
+      </nav>
+
+      <section class="card" id="section-key">
+        <div class="card-head">
+          <h2>1 · Add API key</h2>
+          <span class="tag">Stays on device</span>
+        </div>
+        <p class="card-hint">
+          Paste a key from Gemini, OpenAI, Anthropic, Groq, OpenRouter, or
+          DeepSeek. We never upload it. Only your chosen provider receives it.
+        </p>
+        <label class="field">
+          <span class="label">API key</span>
+          <div class="key-row">
+            <input
+              id="apiKey"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="AIza… / sk-… / sk-ant-… / gsk_… / sk-or-…"
+            />
+            <button type="button" id="toggleKey" class="btn ghost" title="Show / hide">
+              Show
+            </button>
+          </div>
+        </label>
+        <p id="keyStatus" class="status"></p>
+        <div class="row-actions">
+          <button type="button" id="saveKey" class="btn soft">Save key →</button>
+          <button type="button" id="clearKey" class="btn ghost">Clear key</button>
+        </div>
+      </section>
+
+      <section class="card" id="section-model">
+        <div class="card-head">
+          <h2>2 · Pick model</h2>
+          <span class="tag muted">Any provider</span>
+        </div>
+        <label class="field">
+          <span class="label">Model name</span>
+          <input
+            id="model"
+            type="text"
+            list="modelSuggestions"
+            placeholder="e.g. gemini-3.6-flash"
+          />
+          <datalist id="modelSuggestions">
+            <option value="gemini-3.6-flash"></option>
+            <option value="gemini-3.5-flash"></option>
+            <option value="gemini-flash-latest"></option>
+            <option value="gpt-4o-mini"></option>
+            <option value="claude-sonnet-4-20250514"></option>
+            <option value="llama-3.3-70b-versatile"></option>
+            <option value="meta-llama/llama-3.3-70b-instruct:free"></option>
+            <option value="deepseek-chat"></option>
+          </datalist>
+        </label>
+        <label class="check">
+          <input id="draftOnly" type="checkbox" checked />
+          Draft only (1 API call, better for free tiers)
+        </label>
+      </section>
+
+      <section class="card" id="section-jd">
+        <div class="card-head">
+          <h2>3 · Job description</h2>
+        </div>
+        <label class="field">
+          <span class="label">Paste the JD</span>
+          <textarea
+            id="jobDescription"
+            rows="7"
+            placeholder="Paste the full job description here…"
+          ></textarea>
+        </label>
+      </section>
+
+      <section class="card" id="section-prefs">
+        <div class="card-head">
+          <h2>4 · Preferences</h2>
+          <button type="button" id="togglePrefs" class="btn ghost tiny">
+            Expand
+          </button>
+        </div>
+        <div id="prefsBody" class="prefs-body is-collapsed">
+          <div class="grid two">
+            <label class="field">
+              <span class="label">Your name</span>
+              <input id="name" type="text" placeholder="First Last" />
+            </label>
+            <label class="field">
+              <span class="label">Tone</span>
+              <input id="tone" type="text" placeholder="Direct, conversational…" />
+            </label>
+          </div>
+          <label class="field">
+            <span class="label">Background</span>
+            <textarea
+              id="background"
+              rows="5"
+              placeholder="Who you are, what you’ve built, what you’re looking for…"
+            ></textarea>
+          </label>
+          <label class="field">
+            <span class="label">Writing samples <em>(one per line)</em></span>
+            <textarea
+              id="writingSamples"
+              rows="3"
+              placeholder="Short notes that sound like you…"
+            ></textarea>
+          </label>
+          <div class="grid two">
+            <label class="field">
+              <span class="label">Must mention <em>(one per line)</em></span>
+              <textarea id="mustMention" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="label">Avoid phrases <em>(one per line)</em></span>
+              <textarea id="avoidPhrases" rows="3"></textarea>
+            </label>
+          </div>
+          <div class="grid two">
+            <label class="field">
+              <span class="label">Min words</span>
+              <input id="minWords" type="number" min="10" max="300" />
+            </label>
+            <label class="field">
+              <span class="label">Max words</span>
+              <input id="maxWords" type="number" min="20" max="400" />
+            </label>
+          </div>
+          <button type="button" id="savePrefs" class="btn soft">
+            Save preferences →
+          </button>
+        </div>
+        <p id="prefsSummary" class="status"></p>
+      </section>
+
+      <button type="button" id="generate" class="btn primary block">
+        Get result →
+      </button>
+
+      <section class="card result-card" id="section-result">
+        <div class="card-head">
+          <h2>5 · Your answer</h2>
+          <button type="button" id="copy" class="btn soft tiny" disabled>
+            Copy
+          </button>
+        </div>
+        <p id="meta" class="status">Fill steps 1 to 4, then hit Get result.</p>
+        <div id="final" class="output" aria-live="polite"></div>
+        <div id="warnings" class="warnings" hidden></div>
+        <div id="error" class="error-banner" hidden></div>
+      </section>
+
+      <footer class="foot">
+        Keys stored with <code>chrome.storage.local</code> · never synced to the
+        cloud by this extension
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

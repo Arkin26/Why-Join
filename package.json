@@ -1,0 +1,21 @@
+{
+  "name": "wellfound-bot",
+  "version": "1.0.0",
+  "description": "Personalized 'why join' answer generator for job applications (Phase 1: local CLI)",
+  "main": "generate.js",
+  "scripts": {
+    "generate": "node generate.js",
+    "test": "node generate.js --test",
+    "ui": "node server.js",
+    "test:extension": "node extension/test-smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "dotenv": "^17.4.2",
+    "openai": "^6.49.0"
+  }
+}

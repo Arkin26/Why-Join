@@ -1,0 +1,31 @@
+{
+  "name": "Your Name",
+  "background": "Short summary of who you are, what you’ve built, stack, and what you’re looking for.",
+  "tone": "Confident, conversational, builder-oriented. Direct and specific, not corporate.",
+  "writingSamples": [
+    "I'm looking for a backend role at a startup where I have real ownership.",
+    "I like environments where people wear a lot of hats, build products, and ship."
+  ],
+  "mustMention": [
+    "Desire for real ownership",
+    "Hands-on delivery experience when relevant"
+  ],
+  "avoidPhrases": [
+    "passionate about",
+    "excited to leverage",
+    "synergy",
+    "thrilled to",
+    "hit the ground running",
+    "leverage my skills"
+  ],
+  "preferredActionWords": [
+    "build",
+    "ship",
+    "ownership",
+    "impact",
+    "end-to-end"
+  ],
+  "preferredLength": "40–90 words",
+  "minWords": 40,
+  "maxWords": 90
+}

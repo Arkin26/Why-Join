@@ -1,0 +1,7 @@
+node_modules/
+.env
+output.txt
+.DS_Store
+profile.json
+.cursor/
+*.log
